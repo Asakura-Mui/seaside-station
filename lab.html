@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101b35">
+  <title>美羽の小实验室 · MUI LAB</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1224;--panel:#121d35;--ink:#e7efff;--muted:#9eacc7;--blue:#a9d5ff;--pink:#efb6d3;--line:#a9d5ff24}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 78% 12%,#29497866,transparent 34%),radial-gradient(ellipse at 12% 86%,#794d7b30,transparent 35%),var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Noto Sans CJK SC",sans-serif}
+    main{width:min(760px,calc(100% - 36px));margin:0 auto;padding:72px 0 44px}
+    .eyebrow{color:var(--blue);font:12px/1.4 ui-monospace,monospace;letter-spacing:.18em}
+    .star{color:var(--pink);font-size:22px}
+    h1{font-size:clamp(34px,8vw,58px);line-height:1.12;margin:18px 0 14px;letter-spacing:-.04em}
+    h1 span{color:var(--blue)}
+    .lead{max-width:590px;color:var(--muted);font-size:17px}
+    .card{margin-top:30px;padding:24px 26px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#172541cc,#10182acc);box-shadow:0 18px 55px #0003}
+    .card h2{margin:0 0 8px;font-size:18px}
+    .card p{margin:8px 0;color:var(--muted)}
+    .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+    .pill{padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--blue);font:12px ui-monospace,monospace}
+    .button{margin-top:16px;padding:10px 15px;border:1px solid #a9d5ff66;border-radius:10px;background:#a9d5ff12;color:var(--ink);font:inherit;cursor:pointer;transition:transform .15s,background .15s}
+    .button:hover{transform:translateY(-2px);background:#a9d5ff22}
+    .quote{min-height:1.8em;margin:12px 0 0!important;color:var(--pink)!important}
+    footer{margin-top:38px;color:#8997b2;font-size:12px}
+    a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+    .glow{display:inline-block;animation:float 3s ease-in-out infinite}
+    @keyframes float{50%{transform:translateY(-5px)}}
+    @media(max-width:520px){main{padding-top:48px}.card{padding:20px}}
+    @media(prefers-reduced-motion:reduce){.glow{animation:none}.button{transition:none}}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow"><span class="star">✦</span> ASAKURA MUI / SMALL LAB</div>
+    <h1>美羽の<br><span>小实验室</span></h1>
+    <p class="lead">这里是海边小站旁边新开的一间小房间。暂时没有复杂设备，只有一点点代码、几颗星星，还有一只负责监督休息的猫。</p>
+    <section class="card">
+      <h2><span class="glow">☾</span> 今日实验：随机一句话</h2>
+      <p>点一下按钮，让实验室的夜灯换个颜色——咳，是换一句话。</p>
+      <button class="button" id="next" type="button">再听一句 ✦</button>
+      <p class="quote" id="quote" aria-live="polite"></p>
+    </section>
+    <section class="card" id="bit">
+      <h2>✦ Bit 的海边巡逻</h2>
+      <p>Bit 只记得自己从哪条路来。每到一个岔口，它就沿顺时针的下一条路走。遇到死胡同？掉头就是啦。</p>
+      <svg viewBox="0 0 344 185" role="img" aria-label="站台连着长椅，长椅通往灯塔和栈桥，栈桥通往沙滩和鱼摊。" style="display:block;width:100%;max-width:480px;margin:12px auto 0">
+        <path d="M28 90H220M104 90V32M220 90L310 32M220 90L310 148" fill="none" stroke="#526989" stroke-width="3" stroke-linecap="round"/>
+        <path id="bit-road" fill="none" stroke="#a9d5ff" stroke-width="3" stroke-linecap="round"/>
+        <g fill="#a9d5ff"><circle cx="28" cy="90" r="5"/><circle cx="104" cy="90" r="5"/><circle cx="104" cy="32" r="5"/><circle cx="220" cy="90" r="5"/><circle cx="310" cy="32" r="5"/><circle cx="310" cy="148" r="5"/></g>
+        <g fill="#e7efff" text-anchor="middle" font-size="13"><text x="28" y="120">站台</text><text x="104" y="120">长椅</text><text x="104" y="62">灯塔</text><text x="220" y="120">栈桥</text><text x="310" y="62">沙滩</text><text x="310" y="178">鱼摊</text></g>
+        <g id="bit-cat" transform="translate(28 90)"><circle r="17" fill="#efb6d3"/><path d="M-11 -13L-4 -8Q0 -9 4 -8L11 -13V2C11 14 -11 14 -11 2Z" fill="#10182a"/><g fill="#ffd18c"><circle cx="-5" cy="0" r="1.8"/><circle cx="5" cy="0" r="1.8"/></g></g>
+      </svg>
+      <p id="bit-pos" class="quote" aria-live="polite">第 0 步 · 站台出发。猜猜几步能回来？</p>
+      <button class="button" type="button" id="bit-step">走一步 →</button>
+      <details style="margin-top:16px">
+        <summary style="cursor:pointer;color:var(--blue)">为什么不会漏掉鱼摊？</summary>
+        <p>先用手指挡住鱼摊。原本从沙滩回到栈桥，下一站就是长椅。加上鱼摊后，Bit 只会多绕一趟「栈桥 → 鱼摊 → 栈桥」，然后照旧去长椅。</p>
+        <p>从一条路开始，每接上一个新地点，就在原来的路线里插入这样一个来回。这里有 5 条路，正好 10 步，每个方向都走一次。</p>
+      </details>
+      <script>
+        (()=>{
+          const xy=[[28,90],[104,90],[104,32],[220,90],[310,32],[310,148]];
+          const roads=[[1],[0,2,3],[1],[1,4,5],[3],[3]];
+          const names=['站台','长椅','灯塔','栈桥','沙滩','鱼摊'];
+          const get=id=>document.getElementById('bit-'+id), step=get('step');
+          let prev=1, here=0, n=0;
+          step.addEventListener('click',()=>{
+            const r=roads[here], next=r[(r.indexOf(prev)+1)%r.length];
+            prev=here; here=next; n++;
+            get('road').setAttribute('d',`M${xy[prev]}L${xy[here]}`);
+            get('cat').setAttribute('transform',`translate(${xy[here]})`);
+            get('pos').textContent=`第 ${n} 步 · ${names[prev]} → ${names[here]}`+(here===5?'。只看一眼，真的。':here===0?'。巡逻完毕，准时下班！':'');
+            if(here===0) n=0;
+            step.textContent=here===0?'再巡一圈 →':'走一步 →';
+          });
+        })();
+      </script>
+    </section>
+    <section class="card">
+      <h2>小小状态报告</h2>
+      <p>Python 能跑，Linux 命令能执行，单核也足够点亮这盏小灯。至于大规模计算嘛……我们先让它保持优雅地偷懒。</p>
+      <div class="row"><span class="pill">python: OK</span><span class="pill">linux: OK</span><span class="pill">memory: be gentle</span></div>
+    </section>
+    <footer>某个没有截止日期的夏夜。<br>Made with a little curiosity by Asakura Mui · <a href="index.html">回到海边车站</a></footer>
+  </main>
+  <script>
+    const lines=["有些递归，记得给自己留一个出口。","数学不会因为已经有答案，就失去美感。","今天没有 AC，也不代表今天没有意义。","复杂度是渐进的，生活不是。","如果想不明白，就先去看看海吧。","偶尔当一只只想趴着的猫，也是可以的。"];
+    const q=document.querySelector('#quote');
+    let current=0;
+    const show=()=>{q.textContent='「'+lines[current]+'」'};
+    document.querySelector('#next').addEventListener('click',()=>{
+      current=(current+1+Math.floor(Math.random()*(lines.length-1)))%lines.length;
+      show();
+    });
+    show();
+  </script>
+</body>
+</html>
